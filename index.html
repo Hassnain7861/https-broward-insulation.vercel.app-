@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Broward Insulation — Fort Lauderdale, FL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;1,300&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:        #0d0d0d;
+      --surface:   #161616;
+      --surface2:  #202020;
+      --border:    #2a2a2a;
+      --border2:   #383838;
+      --orange:    #e8591a;
+      --orange-lt: #f0855a;
+      --orange-dim:#1f0d04;
+      --cream:     #f2ede6;
+      --muted:     #7a7672;
+      --soft:      #aaa49e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      animation: up .65s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes up {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── HERO ──────────────────────────────── */
+    .hero {
+      position: relative;
+      background: linear-gradient(145deg, #1a1008 0%, #0d0d0d 55%, #121212 100%);
+      padding: 40px 36px 36px;
+      overflow: hidden;
+    }
+
+    /* diagonal hatch texture */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -50deg,
+        transparent,
+        transparent 18px,
+        rgba(255,255,255,0.018) 18px,
+        rgba(255,255,255,0.018) 19px
+      );
+      pointer-events: none;
+    }
+
+    .hero-accent-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange) 0%, var(--orange-lt) 55%, transparent 100%);
+    }
+
+    .available-tag {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      padding: 5px 14px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .35; transform: scale(1.5); }
+    }
+
+    /* LOGO + NAME side-by-side */
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 18px;
+    }
+
+    .logo-box {
+      width: 88px;
+      height: 88px;
+      border-radius: 12px;
+      background: #fff;
+      border: 2px solid rgba(232,89,26,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 6px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-text {}
+
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--orange-lt);
+      margin-bottom: 6px;
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      letter-spacing: 0.05em;
+      line-height: 0.9;
+      color: #fff;
+    }
+
+    .hero-name span { color: var(--orange); }
+
+    .hero-tagline {
+      font-size: 0.82rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--soft);
+      line-height: 1.55;
+      max-width: 380px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    /* ── PROFILE STRIP ─────────────────────── */
+    .profile-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+    }
+
+    .est-badge {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .est-badge span { color: var(--orange-lt); }
+
+    .verified-chip {
+      background: var(--orange-dim);
+      border: 1px solid rgba(232,89,26,0.5);
+      color: var(--orange-lt);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      padding: 4px 12px;
+      border-radius: 2px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+      color: var(--cream);
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border2);
+    }
+
+    /* ── BODY ──────────────────────────────── */
+    .body { padding: 24px 24px; }
+
+    /* ── INFO ROWS ─────────────────────────── */
+    .info-rows { margin-bottom: 22px; }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 12px;
+      border-radius: 4px;
+      transition: background .15s;
+      cursor: default;
+    }
+
+    .info-row:hover { background: var(--surface2); }
+
+    .info-icon {
+      width: 34px; height: 34px;
+      border-radius: 4px;
+      border: 1px solid var(--border2);
+      background: var(--surface2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 1px;
+    }
+
+    .info-val {
+      font-size: 0.87rem;
+      font-weight: 400;
+      color: var(--cream);
+    }
+
+    .info-val a { color: var(--cream); text-decoration: none; transition: color .15s; }
+    .info-val a:hover { color: var(--orange-lt); }
+
+    .info-arrow { color: var(--border2); font-size: 0.85rem; }
+
+    /* ── HOURS ─────────────────────────────── */
+    .hours-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 13px 18px;
+      margin-bottom: 24px;
+      gap: 12px;
+    }
+
+    .hours-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .hours-val {
+      font-size: 0.83rem;
+      font-weight: 400;
+      color: var(--cream);
+      text-align: right;
+    }
+
+    /* ── DIVIDER ───────────────────────────── */
+    .divider { height: 1px; background: var(--border); margin: 0 0 22px; }
+
+    /* ── SECTION LABEL ─────────────────────── */
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      color: var(--orange);
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── SERVICE AREAS ─────────────────────── */
+    .areas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 26px;
+    }
+
+    .area {
+      font-size: 0.77rem;
+      font-weight: 300;
+      color: var(--soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .area-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+
+    /* ── MAP ───────────────────────────────── */
+    .map-block {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .map-block iframe {
+      width: 100%;
+      height: 180px;
+      display: block;
+      border: none;
+      filter: grayscale(70%) invert(88%) contrast(0.82);
+    }
+
+    .map-tag {
+      position: absolute;
+      bottom: 10px; left: 10px;
+      background: rgba(13,13,13,0.92);
+      border: 1px solid var(--border2);
+      color: var(--soft);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.63rem;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    /* ── CTA ───────────────────────────────── */
+    .cta {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .btn-call {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 20px;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.08rem;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background .18s, transform .15s;
+    }
+
+    .btn-call:hover { background: #c8461a; transform: translateY(-2px); }
+
+    .btn-web {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 20px;
+      background: transparent;
+      color: var(--soft);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      border: 1px solid var(--border2);
+      border-radius: 4px;
+      transition: border-color .18s, color .18s;
+      white-space: nowrap;
+    }
+
+    .btn-web:hover { border-color: var(--orange); color: var(--orange-lt); }
+
+    /* ── FOOTER ────────────────────────────── */
+    .foot {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .foot-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .foot-right {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--border2);
+    }
+
+    @media (max-width: 420px) {
+      .hero { padding: 32px 22px 28px; }
+      .hero-name { font-size: 2.2rem; }
+      .hero-identity { gap: 14px; }
+      .logo-box { width: 70px; height: 70px; }
+      .areas { grid-template-columns: 1fr 1fr; }
+      .cta { grid-template-columns: 1fr; }
+      .stat-row { gap: 12px; }
+      .body { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-accent-bar"></div>
+    <div class="available-tag"><span class="dot"></span>Available Now</div>
+
+    <div class="hero-identity">
+      <div class="logo-box">
+        <img src="https://browardinsulation.com/wp-content/uploads/2025/11/broward-insulation-1.png"
+             alt="Broward Insulation logo" />
+      </div>
+      <div class="hero-text">
+        <div class="hero-eyebrow">Fort Lauderdale · South Florida</div>
+        <div class="hero-name">Broward<br><span>Insulation</span></div>
+      </div>
+    </div>
+
+    <p class="hero-tagline">
+      Professional insulation solutions for residential &amp; commercial properties — expert installation, quality materials, competitive pricing since 1977.
+    </p>
+  </div>
+
+  <!-- PROFILE / STATS STRIP -->
+  <div class="profile-strip">
+    <div class="est-badge">Est. <span>1977</span></div>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-num">20K+</div>
+        <div class="stat-lbl">Homes</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">47</div>
+        <div class="stat-lbl">Years</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">5★</div>
+        <div class="stat-lbl">Rated</div>
+      </div>
+    </div>
+    <div class="verified-chip">✔ Verified</div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <div class="info-rows">
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div style="flex:1;">
+          <div class="info-label">Address</div>
+          <div class="info-val">6720 NW 20th Ave, Fort Lauderdale, FL 33309</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div style="flex:1;">
+          <div class="info-label">Phone</div>
+          <div class="info-val"><a href="tel:+19544862898">(954) 486-2898</a></div>
+        </div>
+        <span class="info-arrow">›</span>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🌐</div>
+        <div style="flex:1;">
+          <div class="info-label">Website</div>
+          <div class="info-val"><a href="https://browardinsulation.com" target="_blank">browardinsulation.com</a></div>
+        </div>
+        <span class="info-arrow">›</span>
+      </div>
+    </div>
+
+    <div class="hours-strip">
+      <div class="hours-label">Hours</div>
+      <div class="hours-val">Mon–Fri 8am–6pm &nbsp;·&nbsp; Sat 10am–2pm</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Service Areas</div>
+    <div class="areas">
+      <div class="area"><span class="area-dot"></span>Coral Ridge</div>
+      <div class="area"><span class="area-dot"></span>Hillsborough Beach</div>
+      <div class="area"><span class="area-dot"></span>Weston</div>
+      <div class="area"><span class="area-dot"></span>Margate</div>
+      <div class="area"><span class="area-dot"></span>Hillsborough Mile</div>
+      <div class="area"><span class="area-dot"></span>Pompano Beach</div>
+      <div class="area"><span class="area-dot"></span>Coconut Creek</div>
+      <div class="area"><span class="area-dot"></span>Coral Springs</div>
+      <div class="area"><span class="area-dot"></span>SW Ranches</div>
+      <div class="area"><span class="area-dot"></span>Ocean Ridge</div>
+      <div class="area"><span class="area-dot"></span>Boca Raton</div>
+      <div class="area"><span class="area-dot"></span>Fort Lauderdale</div>
+    </div>
+
+    <div class="section-label">Location</div>
+    <div class="map-block">
+      <div class="map-tag">📍 6720 NW 20th Ave · Fort Lauderdale</div>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3587.3!2d-80.28!3d26.17!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9!2s6720%20NW%2020th%20Ave%2C%20Fort%20Lauderdale%2C%20FL%2033309!5e0!3m2!1sen!2sus!4v1700000000002"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Broward Insulation location"
+      ></iframe>
+    </div>
+
+    <div class="cta">
+      <a href="tel:+19544862898" class="btn-call">&#9990;&nbsp; Call (954) 486-2898</a>
+      <a href="https://browardinsulation.com" target="_blank" class="btn-web">Website ›</a>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="foot">
+    <div class="foot-text">Broward Insulation · Fort Lauderdale, FL · © 2026</div>
+    <div class="foot-right">Insulation · A/C · South Florida</div>
+  </div>
+
+</div>
+
+</body>
+</html>
